@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Portfolio of Emmanuel Winston Okine, Statistics with Computer Science graduate of the University of Ghana: GSE volatility research, an interactive forecast dashboard, projects and experience.">
+<meta name="theme-color" content="#EEF2F7">
+<link rel="canonical" href="https://demi-goat.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C77A00'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial' font-weight='800' font-size='14' fill='%231A1203'%3EEW%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Emmanuel Winston Okine">
+<meta property="og:description" content="Portfolio of Emmanuel Winston Okine, Statistics with Computer Science graduate of the University of Ghana: GSE volatility research, an interactive forecast dashboard, projects and experience.">
+<meta property="og:url" content="https://demi-goat.github.io/">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Emmanuel Winston Okine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky nav, split hero, interactive forecast lab as the centrepiece, then about, work, experience (timeline), skills, contact. */
+:root{
+  --bg:#EEF2F7; --surface:#FFFFFF; --surface2:#F6F8FB; --ink:#0D1A2C; --muted:#4F6178; --line:#D3DCE8;
+  --accent:#C77A00; --accent-soft:rgba(199,122,0,.14); --accent-ink:#8A5300; --on-accent:#1A1203;
+  --chip:#E3EBF4; --link:#0B4F8A; --jump:#1E9E6A; --gbm:var(--blue); --garch:var(--accent); --fg:var(--ink); --mut:var(--muted); --glow:rgba(199,122,0,.16); --blue:#2B6FB5; --blue-soft:rgba(43,111,181,.14);
+  --shadow:0 1px 2px rgba(13,26,44,.06),0 8px 24px rgba(13,26,44,.06);
+  --f-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#08111C; --surface:#0F1B2B; --surface2:#132235; --ink:#E8EEF5; --muted:#92A4BA; --line:#22344A;
+  --accent:#F2B33D; --accent-soft:rgba(242,179,61,.15); --accent-ink:#F2B33D; --on-accent:#14100A;
+  --chip:#1A2B40; --link:#7DB7F0; --jump:#3DD598; --glow:rgba(242,179,61,.12); --blue:#6FAEE8; --blue-soft:rgba(111,174,232,.16);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#08111C; --surface:#0F1B2B; --surface2:#132235; --ink:#E8EEF5; --muted:#92A4BA; --line:#22344A;
+  --accent:#F2B33D; --accent-soft:rgba(242,179,61,.15); --accent-ink:#F2B33D; --on-accent:#14100A;
+  --chip:#1A2B40; --link:#7DB7F0; --jump:#3DD598; --glow:rgba(242,179,61,.12); --blue:#6FAEE8; --blue-soft:rgba(111,174,232,.16);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{background:var(--bg) radial-gradient(900px 420px at 15% -80px,var(--glow),transparent 70%) no-repeat;color:var(--ink);font:400 16px/1.6 var(--f-body);
+  padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance}
+.eyebrow{font:500 .75rem/1.4 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+nav.top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:1rem;height:56px}
+.mark{font:800 1.05rem var(--f-display);letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.55rem;white-space:nowrap}
+.mark i{width:26px;height:26px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:800 .8rem var(--f-display);font-style:normal}
+.menu{display:flex;gap:.2rem;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.menu::-webkit-scrollbar{display:none}
+.menu a{padding:.4rem .7rem;border-radius:999px;color:var(--muted);text-decoration:none;font:500 .88rem var(--f-body);white-space:nowrap}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current="true"]{background:var(--accent-soft);color:var(--ink)}
+.iconbtn{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.iconbtn:hover{border-color:var(--accent)}
+.iconbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{position:relative;padding-block:3.2rem 2.4rem;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.2rem;align-items:end}
+h1{font-size:clamp(2.6rem,6.2vw,4.6rem);font-weight:800;letter-spacing:-.035em;line-height:1}
+h1 span{display:block}
+h1 .a{color:var(--accent)}
+.lede{max-width:40rem;font-size:1.15rem;color:var(--muted);margin:1.1rem 0 0}
+.lede strong{color:var(--ink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.05rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:500 .92rem var(--f-body);text-decoration:none;cursor:pointer;transition:transform .15s,border-color .15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mail{font:500 .85rem var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
+.status{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.status i{width:8px;height:8px;border-radius:50%;background:#2DB57A;box-shadow:0 0 0 4px rgba(45,181,122,.2)}
+
+.keystats{display:grid;gap:.7rem}
+.ks{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;align-items:baseline}
+.ks b{font:800 1.9rem/1 var(--f-display);letter-spacing:-.02em;color:var(--accent-ink)}
+.ks span{color:var(--muted);font-size:.88rem;line-height:1.35}
+
+/* lab */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:1.2rem;min-width:0}
+.lab-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;align-items:baseline}
+.lab h2{font-size:1.35rem;font-weight:700}
+.src{font:400 .75rem var(--f-mono);color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;margin:1rem 0 .6rem}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);padding:.38rem .85rem;border-radius:999px;font:500 .84rem var(--f-body);cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--ink);color:var(--bg)}
+.hz{display:flex;align-items:center;gap:.7rem;font:500 .84rem var(--f-body);color:var(--muted)}
+.hz output{font:500 .84rem var(--f-mono);color:var(--ink);min-width:6.5ch}
+input[type=range]{accent-color:var(--accent);width:150px}
+.readout{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;min-height:2.6rem;padding:.55rem .8rem;background:var(--surface2);border-radius:10px;font:400 .84rem var(--f-mono);color:var(--muted);align-items:center}
+.readout b{color:var(--ink);font-weight:500}
+.readout .k{color:var(--accent-ink);font-weight:500}
+#chart{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;margin-top:.5rem}
+#chart .grid{stroke:var(--line);stroke-width:1}
+#chart .tick{fill:var(--muted);font:400 11px var(--f-mono)}
+#chart .line{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+#chart .area{fill:var(--accent);opacity:.10}
+#chart .band{fill:var(--blue);opacity:.16}
+#chart .band2{fill:var(--blue);opacity:.12}
+#chart .med{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-dasharray:6 5;stroke-linecap:round}
+#chart .edge{fill:none;stroke:var(--blue);stroke-width:1;opacity:.5}
+#chart .dot{fill:var(--accent);stroke:var(--surface);stroke-width:2.5}
+#chart .note{fill:var(--ink);font:500 12px var(--f-body)}
+#chart .lead{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+#chart .now{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}
+#chart .cross{stroke:var(--ink);stroke-width:1;opacity:.55}
+#chart .tip{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-top:.6rem;font:400 .78rem var(--f-mono);color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:.45rem}
+.caveat{margin:.8rem 0 0;font-size:.85rem;color:var(--muted);max-width:60rem}
+
+/* merged forecast dashboard */
+.flgrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:1rem;align-items:start}
+.flcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem;min-width:0;box-shadow:var(--shadow)}
+.flstack{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.flcard.flstack{gap:.9rem}
+.flsub{color:var(--muted);margin:0 0 1.2rem;max-width:60ch}
+#lab h3{font-size:1.05rem;font-weight:700}
+#lab label{display:block;font-weight:500;font-size:.9rem}
+#lab label output{float:right;color:var(--muted);font:400 .8rem var(--f-mono)}
+#lab input[type=range]{width:100%;accent-color:var(--accent)}
+#lab button{font:500 .85rem var(--f-body);border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+#lab button:hover{border-color:var(--accent)}
+#lab button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#lab .row{display:flex;gap:.4rem;flex-wrap:wrap}
+#lab input[type=file]{max-width:100%;font:inherit;color:var(--muted);margin-top:.3rem}
+#lab .small{font-size:.78rem;color:var(--muted)}
+#lab .key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.5rem}
+#lab svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+#lab svg text{fill:var(--muted);font:400 11px var(--f-mono)}
+#lab .read{min-height:2.6rem;font:400 .84rem var(--f-mono);color:var(--ink);background:var(--surface2);border-radius:10px;padding:.6rem .8rem}
+#lab .scroll{overflow-x:auto}
+#lab td,#lab th{text-align:right}
+#lab th:first-child,#lab td:first-child{text-align:left;white-space:normal}
+#lab .scroll h3{margin-bottom:.5rem}
+@media(max-width:780px){.flgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* sections */
+section{padding-top:4rem}
+.sh{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.4rem}
+.sh h2{font-size:clamp(1.8rem,3.8vw,2.6rem);font-weight:800;letter-spacing:-.02em}
+.sh::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-.35em)}
+.about{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2.4rem}
+.about p{margin:0 0 1rem;max-width:42rem;font-size:1.05rem}
+dl.facts{margin:0;display:grid;gap:1rem;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+dl.facts dt{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+dl.facts dd{margin:.1rem 0 0}
+
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.4rem 2rem;min-width:0;box-shadow:var(--shadow)}
+.feature+.feature{margin-top:1.2rem}
+.feature h3{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+.feature .txt{display:grid;gap:.9rem;align-content:start;min-width:0}
+.feature .viz{display:grid;gap:1rem;align-content:start;min-width:0}
+.feature p{margin:0}
+.meta{font:400 .78rem var(--f-mono);color:var(--muted)}
+.feature ul{margin:0;padding-left:1.1rem;display:grid;gap:.4rem}
+.tablewrap{overflow-x:auto;min-width:0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface2)}
+td.n,th.n{text-align:right}
+.bars{display:grid;gap:.6rem}
+.bar{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 4rem;gap:.7rem;align-items:center;font-size:.85rem}
+.bar .tr{height:14px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.bar .fl{display:block;height:100%;border-radius:7px;background:var(--accent)}
+.bar .fl.b{background:var(--blue)}
+.bar b{font:500 .85rem var(--f-mono);text-align:right}
+.mini{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}
+.mini svg{display:block;width:100%;height:auto}
+.mini .cap{font:400 .75rem var(--f-mono);color:var(--muted);margin-top:.4rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.tags li{background:var(--chip);border-radius:7px;padding:.18rem .6rem;font:500 .78rem var(--f-mono)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.2rem}
+.card{border:1px solid var(--line);border-radius:14px;padding:1.2rem;background:var(--surface);display:grid;gap:.5rem;align-content:start;min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.card h3{font-size:1.08rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.cardlinks{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.cardlinks .btn{padding:.4rem .85rem;font-size:.85rem}
+.sh .btn{order:3;font-size:.85rem;padding:.4rem .9rem;white-space:nowrap}
+.sh::after{order:2}
+
+.xp{position:relative;display:grid;gap:1.6rem;padding-left:1.8rem}
+.xp::before{content:"";position:absolute;left:5px;top:.6rem;bottom:.6rem;width:2px;background:linear-gradient(var(--accent),var(--line))}
+.job{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem}
+.job::before{content:"";position:absolute;left:calc(-1.8rem + 0px);top:1.55rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.job .when{font:400 .78rem var(--f-mono);color:var(--accent-ink)}
+.job h3{font-size:1.2rem;font-weight:700;margin-top:.2rem}
+.job .org{color:var(--muted);margin:.1rem 0 .7rem}
+.job ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;display:grid;gap:.7rem;align-content:start}
+.sk h3{font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.edu{display:grid;gap:.8rem}
+.edu div{display:grid;gap:.1rem}
+.edu span:last-child{font:400 .78rem var(--f-mono);color:var(--muted)}
+
+.contact{position:relative;overflow:hidden;background:var(--ink);color:var(--bg);border-radius:22px;padding:2.4rem;margin-top:4rem;display:grid;gap:1rem}
+.contact::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 68%);opacity:.5;pointer-events:none}
+.contact>*{position:relative;z-index:1}
+.contact h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.03em;color:var(--bg)}
+.contact p{margin:0;max-width:36rem;opacity:.85}
+.contact .btn{background:transparent;color:var(--bg);border-color:rgba(127,127,127,.55)}
+.contact .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.contact .mail{color:var(--bg);opacity:.85}
+footer{padding-top:1.6rem;font:400 .75rem var(--f-mono);color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:2.2rem}
+  .keystats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .about,.feature{grid-template-columns:minmax(0,1fr)}
+  .mark span{display:none}
+}
+@media (max-width:520px){
+  .bar{grid-template-columns:6rem minmax(0,1fr) 3.4rem}
+  .contact{padding:1.6rem}
+  input[type=range]{width:120px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
+  @keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+  #chart .line{stroke-dasharray:1600;animation:draw 1.6s ease-out}
+  @keyframes draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+}
+</style>
+
+<nav class="top">
+  <div class="in">
+    <a class="mark" href="#top"><i>EW</i><span>Emmanuel Okine</span></a>
+    <div class="menu" id="menu">
+      <a href="#lab">Forecast lab</a><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+    <button class="iconbtn" type="button" id="theme" aria-label="Switch between light and dark theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <p class="eyebrow status rise" style="--d:0"><i></i>Open to roles · Accra, Ghana</p>
+      <h1 class="rise" style="--d:1"><span>Emmanuel</span><span class="a">Winston Okine</span></h1>
+      <p class="lede rise" style="--d:2">Data analyst who works with <strong>insurance claims, financial time series and dashboards</strong>. Statistics with Computer Science graduate of the University of Ghana, looking for a data analyst, actuarial or financial analytics role.</p>
+      <div class="links rise" style="--d:3">
+        <a class="btn primary" href="#lab">Try the forecast lab</a>
+        <a class="btn" href="https://github.com/demi-goat" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/emmanuel-winston-okine-3b19832a8/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="Emmanuel_Winston_Okine_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+    <div class="keystats rise" style="--d:4">
+      <div class="ks"><b>25.07%</b><span>GBM forecast error on my thesis hold-out test, against 32.74% for a no-change benchmark</span></div>
+      <div class="ks"><b>60</b><span>monthly GSE Composite Index values compiled from market reports</span></div>
+      <div class="ks"><b>3</b><span>roles in 2025 and 2026: insurance analytics, newsroom research, retail</span></div>
+    </div>
+  </header>
+
+  <section id="lab" style="padding-top:1rem">
+    <div class="sh"><h2>GSE forecast lab</h2></div>
+    <p class="flsub">Three models forecast the Ghana Stock Exchange Composite Index. Hide recent months to test them against what really happened (with 12 months hidden this reproduces my thesis test), or forecast past the end of the data. Change the settings and watch the bands move.</p>
+    <div class="flgrid">
+      <div class="flcard flstack">
+        <div class="row" role="group" aria-label="Mode"><button id="mBack" aria-pressed="true">Test on past</button><button id="mFwd" aria-pressed="false">Forecast ahead</button></div>
+        <label><span id="hName">Months hidden</span> <output id="oH"></output><input id="h" type="range" min="3" max="24" value="12"></label>
+        <label>Drift change (per year) <output id="oD"></output><input id="d" type="range" min="-30" max="30" value="0"></label>
+        <label>Volatility multiplier <output id="oV"></output><input id="v" type="range" min="50" max="250" step="10" value="100"></label>
+        <label>Jumps per year <output id="oL"></output><input id="l" type="range" min="0" max="6" step="0.1" value="1"></label>
+        <label>Jump size multiplier <output id="oJ"></output><input id="j" type="range" min="0" max="300" step="10" value="100"></label>
+        <label>Simulations <output id="oN"></output><input id="n" type="range" min="1000" max="20000" step="1000" value="10000"></label>
+        <div class="row"><button id="log" aria-pressed="false">Log scale</button><button id="reset">Reset</button></div>
+        <label>Your own data (CSV)<input id="file" type="file" accept=".csv,text/csv"></label>
+        <div class="small">Two columns: month (2021-06) and index value. One row per month, at least 24 rows.</div>
+        <div class="small" id="msg" role="status"></div>
+      </div>
+      <div class="flstack">
+        <div class="flcard scroll"><h3>Scoreboard</h3><table id="score"></table><div class="small" id="note" style="margin-top:.6rem"></div></div>
+        <div class="read" id="read">Point at a chart to read values.</div>
+        <div class="flcard"><h3><span class="key" style="background:var(--gbm)"></span>Geometric Brownian motion</h3><div class="small">Constant drift and volatility.</div><svg id="c0"></svg></div>
+        <div class="flcard"><h3><span class="key" style="background:var(--garch)"></span>GARCH(1,1)</h3><div class="small">Volatility reacts to recent shocks.</div><svg id="c1"></svg></div>
+        <div class="flcard"><h3><span class="key" style="background:var(--jump)"></span>Jump diffusion</h3><div class="small">Normal movement plus occasional sudden jumps.</div><svg id="c2"></svg></div>
+        <div class="small">Solid dark line: actual index. Coloured line: average forecast. Dark band: middle 50% of simulations. Light band: middle 95%. These are model scenarios, not a prediction or investment advice.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sh"><h2>About</h2></div>
+    <div class="about">
+      <div>
+        <p>I graduated in Statistics with Computer Science from the University of Ghana (2023 to 2026). I clean and validate data, build reports and dashboards, and model financial series in R and Python.</p>
+        <p>I currently do my national service as a data analyst at Prudential Life Insurance Ghana, preparing claims, policy and premium data for management, actuarial and underwriting teams. Before that I did research and dashboard work at 3News and sales and customer service at Electroland Ghana.</p>
+        <p>I also build for the web. I wrote the backend of an e-commerce application and published portfolio sites for two media professionals.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>Accra, Ghana</dd></div>
+        <div><dt>Degree</dt><dd>B.Sc. Statistics with Computer Science, University of Ghana</dd></div>
+        <div><dt>Tools</dt><dd>R, Python, SQL, Excel, BI reporting</dd></div>
+        <div><dt>Societies</dt><dd>University of Ghana Actuarial and Statistics Society</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sh"><h2>Selected work</h2><a class="btn" href="https://github.com/demi-goat?tab=repositories" target="_blank" rel="noopener">All repositories</a></div>
+
+    <article class="feature">
+      <div class="txt">
+        <p class="meta">Final-year thesis, group project · 2026 · R</p>
+        <h3>Modelling stock market volatility on the Ghana Stock Exchange</h3>
+        <p>Earlier studies applied Geometric Brownian Motion (GBM) to individual GSE stocks. We applied it to the Composite Index as a whole, using 60 monthly values and an 80/20 train and test split. I contributed to the literature review and methodology chapters, which cover GARCH, EGARCH, Markov-switching and GBM approaches.</p>
+        <ul>
+          <li>Constant volatility understated the uncertainty: the 95% prediction intervals held the actual index in only 5 of 12 months.</li>
+        </ul>
+        <div class="links" style="margin:0"><a class="btn" href="https://github.com/demi-goat/volatility-explorer" target="_blank" rel="noopener">Data and scripts on GitHub</a></div>
+      </div>
+      <div class="viz">
+        <div class="bars" aria-label="Mean absolute percentage error on the 12-month hold-out test">
+          <div class="bar"><span>GBM</span><div class="tr"><span class="fl" style="width:62.7%"></span></div><b>25.07%</b></div>
+          <div class="bar"><span>No-change</span><div class="tr"><span class="fl b" style="width:81.9%"></span></div><b>32.74%</b></div>
+        </div>
+        <div class="meta" style="margin-top:-.4rem">Mean absolute percentage error, Jun 2025 to May 2026</div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>GBM estimate, per year</th><th class="n">Drift</th><th class="n">Vol.</th></tr></thead>
+            <tbody>
+              <tr><td>All 59 returns</td><td class="n">37.0%</td><td class="n">22.7%</td></tr>
+              <tr><td>Without Feb 2026</td><td class="n">29.1%</td><td class="n">17.1%</td></tr>
+              <tr><td>Training, to May 2025</td><td class="n">22.8%</td><td class="n">16.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="txt">
+        <p class="meta">Personal project · 2026 · Python, HTML and JavaScript</p>
+        <h3>Volatility Explorer and GSE forecast lab</h3>
+        <p>Python scripts that estimate GBM drift and volatility from the index data, compute 12-month rolling volatility, and simulate calm and turbulent markets to fit a GARCH(1,1) model by maximum likelihood. The forecast lab above is the browser dashboard that compares GBM, GARCH(1,1) and jump-diffusion forecasts.</p>
+        <ul class="tags"><li>NumPy</li><li>SciPy</li><li>Matplotlib</li><li>GARCH(1,1)</li><li>GBM</li></ul>
+        <div class="links" style="margin:0"><a class="btn primary" href="#lab">Open the dashboard</a><a class="btn" href="https://github.com/demi-goat/volatility-explorer" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+      <div class="viz">
+        <div class="mini">
+          <svg id="vol" viewBox="0 0 520 190" role="img" aria-label="12-month rolling annualised volatility of the GSE Composite Index"></svg>
+          <div class="cap" id="volcap"></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="grid">
+      <article class="card">
+        <p class="meta">Web development · 2026 · HTML, CSS, JavaScript</p>
+        <h3>Portfolio site for a broadcast journalist</h3>
+        <p>Responsive portfolio for Belinda Annan Quansah, with theme switching, search metadata and social sharing previews, published on Render.</p>
+        <div class="cardlinks"><a class="btn primary" href="https://belinda-annan-quansah.onrender.com/" target="_blank" rel="noopener">Live site</a><a class="btn" href="https://github.com/demi-goat/Belinda-Annan-Quansah" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card">
+        <p class="meta">Web development · 2026 · HTML, CSS, JavaScript</p>
+        <h3>Portfolio site for a video editor</h3>
+        <p>Responsive portfolio for Felicia Amouzouvi, covering video editing, videography and content creation, with light and dark themes, published on Render.</p>
+        <div class="cardlinks"><a class="btn primary" href="https://felicia-p.onrender.com/" target="_blank" rel="noopener">Live site</a><a class="btn" href="https://github.com/demi-goat/felicia-p" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card">
+        <p class="meta">Backend developer</p>
+        <h3>E-commerce application</h3>
+        <p>Built the backend and deployed a working store with React and Node.js.</p>
+      </article>
+      <article class="card">
+        <p class="meta">Team project · Java</p>
+        <h3>Automated campus mapping system</h3>
+        <p>An automated map of the University campus.</p>
+      </article>
+      <article class="card">
+        <p class="meta">Team project</p>
+        <h3>Library management system</h3>
+        <p>Tracks books, borrower details, and borrow and return times.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sh"><h2>Experience</h2></div>
+    <div class="xp">
+      <div class="job">
+        <div class="when">Nov 2026 to present</div>
+        <h3>Data Analyst, National Service Personnel</h3>
+        <p class="org">Prudential Life Insurance Ghana</p>
+        <ul>
+          <li>Cleaned and validated policyholder, premium and claims datasets, removing duplicates, filling missing entries and resolving inconsistencies.</li>
+          <li>Tracked policy issuance, lapse rates and agent sales targets across branches.</li>
+          <li>Analysed claim frequency, payout turnaround times and potential fraud flags.</li>
+          <li>Built daily, weekly and monthly Excel and BI reports and dashboards for management and actuarial teams.</li>
+          <li>Segmented policyholders by age, region and product type to support retention and cross-selling campaigns.</li>
+          <li>Prepared historical data extracts for actuarial and underwriting teams to support risk modelling and pricing reviews.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Sep 2025 to Nov 2025</div>
+        <h3>Sales Representative and Customer Service Centre Intern</h3>
+        <p class="org">Electroland Ghana Limited</p>
+        <ul>
+          <li>Advised customers on technical specifications, leading to accurate product selection.</li>
+          <li>Resolved device setup issues, firmware updates and component failures.</li>
+          <li>Kept customer records and sales organised, and maintained the product demonstration area.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Apr 2025 to May 2025</div>
+        <h3>Research Intern</h3>
+        <p class="org">Media General (3News)</p>
+        <ul>
+          <li>Researched and fact-checked content, and supported the News Central and News 360 production teams.</li>
+          <li>Developed HTML dashboards for the "By The Numbers" segment on News Central.</li>
+          <li>Analysed statistical data gathered from the public for 3News segments.</li>
+          <li>Designed graphics in PowerPoint and Photoshop, and edited event videos in Adobe Premiere Pro.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sh"><h2>Skills and education</h2></div>
+    <div class="skills">
+      <div class="sk"><h3>Data and statistics</h3><ul class="tags"><li>Data cleaning</li><li>Time series</li><li>Forecasting</li><li>Stochastic modelling</li><li>GBM</li><li>GARCH</li><li>Dashboards</li></ul></div>
+      <div class="sk"><h3>Languages</h3><ul class="tags"><li>R</li><li>Python</li><li>SQL</li><li>Java</li><li>JavaScript</li><li>React</li><li>HTML/CSS</li></ul></div>
+      <div class="sk"><h3>Tools</h3><ul class="tags"><li>Excel</li><li>PowerPoint</li><li>Git and GitHub</li><li>WebStorm</li><li>Premiere Pro</li><li>Photoshop</li></ul></div>
+      <div class="sk edu">
+        <h3>Education</h3>
+        <div><span>University of Ghana, B.Sc. Statistics with Computer Science</span><span>2023 to 2026</span></div>
+        <div><span>St Thomas Aquinas Senior High School, WASSCE</span><span>2018 to 2021</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <h2>Let's talk</h2>
+    <p>Open to data analyst, actuarial and financial analytics roles. The quickest way to reach me is email.</p>
+    <div class="links" style="margin-top:.2rem">
+      <button class="btn primary" type="button" data-copy="okineemmanuel63@gmail.com">Copy email</button>
+      <a class="btn" href="mailto:okineemmanuel63@gmail.com">Email me</a>
+      <a class="btn" href="Emmanuel_Winston_Okine_CV.pdf" download>Download CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/emmanuel-winston-okine-3b19832a8/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/demi-goat" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <span class="mail">okineemmanuel63@gmail.com</span>
+  </div>
+  <footer><span>Emmanuel Winston Okine · Accra, Ghana</span><a href="#top">Back to top</a></footer>
+</div>
+
+<script>
+const DATA=[["2021-06",2643.67],["2021-07",2717.3],["2021-08",2750.37],["2021-09",2855.29],["2021-10",2864.31],["2021-11",2866.76],["2021-12",2789.34],["2022-01",2766.8],["2022-02",2696.45],["2022-03",2742.85],["2022-04",2691.19],["2022-05",2554.79],["2022-06",2545.48],["2022-07",2518.86],["2022-08",2508.99],["2022-09",2460.12],["2022-10",2460.31],["2022-11",2463.27],["2022-12",2443.91],["2023-01",2354.02],["2023-02",2408.03],["2023-03",2745.33],["2023-04",2741.46],["2023-05",2511.29],["2023-06",2808.03],["2023-07",2976.77],["2023-08",3084.79],["2023-09",3172.35],["2023-10",3125.62],["2023-11",3169.9],["2023-12",3130.23],["2024-01",3172.43],["2024-02",3227.85],["2024-03",3456.2],["2024-04",3687.09],["2024-05",3753.69],["2024-06",3829.61],["2024-07",4493.92],["2024-08",4359.85],["2024-09",4369.44],["2024-10",4385.94],["2024-11",4694.37],["2024-12",4888.53],["2025-01",5229.44],["2025-02",5659.76],["2025-03",6217.9],["2025-04",6095.57],["2025-05",6150.31],["2025-06",6248.48],["2025-07",6992.29],["2025-08",7330.37],["2025-09",8168.35],["2025-10",8385.35],["2025-11",8610.15],["2025-12",8770.25],["2026-01",9006.51],["2026-02",12869.2],["2026-03",13060.13],["2026-04",15130.52],["2026-05",14354.79]];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SETS=[
+  {id:'train',label:'Training period',mu:.228,sig:.161},
+  {id:'exfeb',label:'Without Feb 2026',mu:.291,sig:.171},
+  {id:'all',label:'All 59 returns',mu:.370,sig:.227}
+];
+const st={set:'train',h:12,idx:null};
+const n=DATA.length,vals=DATA.map(d=>d[1]),S0=vals[n-1];
+const dateOf=i=>{const m=5+i;return MN[m%12]+' '+(2021+Math.floor(m/12))};
+const f2=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0=v=>Math.round(v).toLocaleString('en-US');
+const pctS=v=>(v>=0?'+':'')+(v*100).toFixed(1)+'%';
+
+/* ---- forecast lab (merged dashboard) ---- */
+(function(){
+
+const addM=(k,i)=>{const [y,m]=k.split('-').map(Number),t=y*12+m-1+i;return Math.floor(t/12)+'-'+String(t%12+1).padStart(2,'0')};
+const base={dates:DATA.map(d=>d[0]),px:DATA.map(d=>d[1])};
+let data=base,mode='back',logY=false,lamTouched=false,view;
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-GB',{maximumFractionDigits:0});
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
+const med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=u=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(2*Math.PI*u());
+function poisson(l,u){const L=Math.exp(-l);let k=0,p=1;do{k++;p*=u()}while(p>L);return k-1}
+
+/* GARCH(1,1) with variance targeting: search alpha and beta, coarse then fine */
+function fitGarch(r){
+  const m=mean(r),e=r.map(x=>x-m),V=mean(e.map(x=>x*x));
+  const ll=(a,b)=>{let h=V,s=0;for(const x of e){s-=.5*(Math.log(h)+x*x/h);h=V*(1-a-b)+a*x*x+b*h}return{s,next:h}};
+  let best={s:-Infinity};
+  const scan=(a0,a1,b0,b1,st)=>{for(let a=a0;a<=a1+1e-9;a+=st)for(let b=b0;b<=b1+1e-9;b+=st){if(a<0||b<0||a+b>.995)continue;const f=ll(a,b);if(f.s>best.s)best={...f,a,b}}};
+  scan(0,.6,0,.98,.02);scan(best.a-.02,best.a+.02,best.b-.02,best.b+.02,.002);
+  return{m,V,a:best.a,b:best.b,next:best.next};
+}
+/* Jumps: returns more than 2.5 robust standard deviations from the median */
+function fitJump(r){
+  const c=med(r),s=Math.max(1.4826*med(r.map(x=>Math.abs(x-c))),1e-4);
+  const J=r.filter(x=>Math.abs(x-c)>2.5*s),C=r.filter(x=>Math.abs(x-c)<=2.5*s);
+  const m=mean(C),sig=sd(C);
+  return{m,s:sig,lam:J.length/r.length,mj:J.length?mean(J)-m:0,sj:J.length>1?sd(J):sig,count:J.length};
+}
+function run(){
+  const H=+$('h').value,back=mode==='back',{px,dates}=data;
+  const T=back?px.length-H:px.length,train=px.slice(0,T),r=train.slice(1).map((p,i)=>Math.log(p/train[i]));
+  const S0=train[T-1],N=+$('n').value,dm=+$('d').value/100/12,vm=+$('v').value/100,jm=+$('j').value/100;
+  const m=mean(r),s=sd(r),g=fitGarch(r),jp=fitJump(r);
+  if(!lamTouched)$('l').value=(jp.lam*12).toFixed(1);
+  const lam=lamTouched?+$('l').value/12:jp.lam;
+  const sims=[
+    (u)=>{let x=0;return()=>x+=m+dm+s*vm*gauss(u)},
+    (u)=>{let x=0,h=g.next;return()=>{const e=Math.sqrt(h)*gauss(u);x+=g.m+dm+vm*e;h=g.V*(1-g.a-g.b)+g.a*e*e+g.b*h;return x}},
+    (u)=>{let x=0;return()=>{let q=jp.m+dm+jp.s*vm*gauss(u);for(let k=poisson(lam,u);k>0;k--)q+=jm*(jp.mj+jp.sj*gauss(u));return x+=q}}
+  ];
+  const out=sims.map((make,k)=>{
+    const cols=Array.from({length:H},()=>new Float64Array(N)),u=rng(11+k);
+    for(let i=0;i<N;i++){const step=make(u);for(let t=0;t<H;t++)cols[t][i]=S0*Math.exp(step())}
+    return cols.map(c=>{let sum=0;for(const x of c)sum+=x;c.sort();const q=p=>c[Math.min(N-1,Math.floor(p*N))];let lo=0;while(lo<N&&c[lo]<S0)lo++;return{mean:sum/N,lo:q(.025),q1:q(.25),q3:q(.75),hi:q(.975),fall:lo/N}});
+  });
+  const actual=back?px.slice(T):[];
+  view={H,T,S0,out,actual,back,all:back?dates:dates.concat(Array.from({length:H},(_,i)=>addM(dates[dates.length-1],i+1)))};
+  score(r,g,jp,lam);draw();
+  $('oH').textContent=H;$('oD').textContent=($('d').value>0?'+':'')+$('d').value+'%';$('oV').textContent='×'+vm.toFixed(1);$('oL').textContent=(lam*12).toFixed(1);$('oJ').textContent='×'+jm.toFixed(1);$('oN').textContent=fmt(N);
+}
+function score(r,g,jp,lam){
+  const {out,actual,back,H,S0}=view,row=(name,f)=>'<tr><td>'+name+'</td>'+out.map(o=>'<td>'+f(o)+'</td>').join('')+'</tr>';
+  let h='<tr><th>Measure</th><th>GBM</th><th>GARCH</th><th>Jump</th></tr>';
+  if(back){
+    h+=row('Average error (MAPE)',o=>(100*mean(actual.map((a,i)=>Math.abs(a-o[i].mean)/a))).toFixed(1)+'%');
+    h+=row('Actual inside 95% band',o=>actual.filter((a,i)=>a>=o[i].lo&&a<=o[i].hi).length+' of '+H);
+  }
+  h+=row('Average forecast, final month',o=>fmt(o[H-1].mean));
+  h+=row('95% low, final month',o=>fmt(o[H-1].lo));
+  h+=row('95% high, final month',o=>fmt(o[H-1].hi));
+  h+=row('Chance of ending below start',o=>(100*o[H-1].fall).toFixed(1)+'%');
+  $('score').innerHTML=h;
+  const naive=back?' Holding the index flat at '+fmt(S0)+' would give an error of '+(100*mean(actual.map(a=>Math.abs(a-S0)/a))).toFixed(1)+'%.':'';
+  $('note').textContent='Fitted on '+r.length+' monthly returns.'+naive+' GARCH alpha '+g.a.toFixed(2)+', beta '+g.b.toFixed(2)+'. Jumps found: '+jp.count+'.'+(r.length<100?' With under 100 returns, treat GARCH and jump estimates as rough.':'');
+}
+function draw(){
+  const {T,H,out,all,S0}=view,px=data.px,W=Math.max(320,$('c0').clientWidth||700),Ht=240,L=52,R=10,P=10,B=22;
+  let lo=Math.min(...px,...out.flatMap(o=>o.map(d=>d.lo))),hi=Math.max(...px,...out.flatMap(o=>o.map(d=>d.hi)));
+  if(!logY)lo=0;
+  const f=logY?Math.log:x=>x,n=all.length;
+  const X=i=>L+i/(n-1)*(W-L-R),Y=v=>Ht-B-(f(v)-f(lo))/(f(hi)-f(lo))*(Ht-B-P);
+  const ticks=[0,1,2,3,4].map(i=>logY?lo*Math.pow(hi/lo,i/4):lo+(hi-lo)*i/4);
+  const every=Math.ceil(n/12/(W<500?4:8))*12;
+  Object.assign(view,{W,L,R,X,Y,Ht,B,P});
+  ['gbm','garch','jump'].forEach((c,k)=>{
+    const o=out[k],col='var(--'+c+')',i0=T-1;
+    const line=a=>a.map(([i,v])=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+    const band=(a,b,op)=>'<polygon fill="'+col+'" opacity="'+op+'" points="'+line([[i0,S0],...o.map((d,i)=>[T+i,d[b]]),...o.map((d,i)=>[T+i,d[a]]).reverse()])+'"/>';
+    let s=ticks.map(t=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+fmt(t)+'</text>').join('');
+    all.forEach((d,i)=>{if(d.endsWith('-01')&&(+d.slice(0,4))%(every/12)===0)s+='<text x="'+X(i)+'" y="'+(Ht-6)+'" text-anchor="middle">'+d.slice(0,4)+'</text>'});
+    s+=band('lo','hi',.18)+band('q1','q3',.35);
+    s+='<line x1="'+X(i0)+'" x2="'+X(i0)+'" y1="'+P+'" y2="'+(Ht-B)+'" stroke="var(--mut)" stroke-dasharray="3 3"/>';
+    s+='<polyline fill="none" stroke="'+col+'" stroke-width="2" points="'+line([[i0,S0],...o.map((d,i)=>[T+i,d.mean])])+'"/>';
+    s+='<polyline fill="none" stroke="var(--fg)" stroke-width="2" points="'+line(px.map((v,i)=>[i,v]))+'"/>';
+    s+='<line class="cur" y1="'+P+'" y2="'+(Ht-B)+'" stroke="var(--fg)" opacity="0"/>';
+    const el=$('c'+k);el.setAttribute('viewBox','0 0 '+W+' '+Ht);el.setAttribute('role','img');el.setAttribute('aria-label',c+' forecast chart');el.innerHTML=s;
+  });
+}
+function hover(ev){
+  const {W,L,R,X,all,T,out}=view,box=ev.currentTarget.getBoundingClientRect();
+  const x=(ev.clientX-box.left)/box.width*W,i=Math.max(0,Math.min(all.length-1,Math.round((x-L)/(W-L-R)*(all.length-1))));
+  document.querySelectorAll('.cur').forEach(c=>{c.setAttribute('x1',X(i));c.setAttribute('x2',X(i));c.setAttribute('opacity',.35)});
+  let t=all[i]+(i<data.px.length?'  ·  actual '+fmt(data.px[i]):'');
+  if(i>=T)t+='  ·  GBM '+fmt(out[0][i-T].mean)+'  ·  GARCH '+fmt(out[1][i-T].mean)+'  ·  Jump '+fmt(out[2][i-T].mean);
+  $('read').textContent=t;
+}
+[0,1,2].forEach(k=>['pointermove','pointerdown'].forEach(e=>$('c'+k).addEventListener(e,hover)));
+let timer;const later=()=>{clearTimeout(timer);timer=setTimeout(run,60)};
+['h','d','v','j','n'].forEach(id=>$(id).addEventListener('input',later));
+$('l').addEventListener('input',()=>{lamTouched=true;later()});
+function setMode(m){mode=m;$('mBack').setAttribute('aria-pressed',m==='back');$('mFwd').setAttribute('aria-pressed',m==='fwd');$('hName').textContent=m==='back'?'Months hidden':'Months ahead';$('h').max=m==='back'?Math.min(24,data.px.length-18):36;run()}
+$('mBack').onclick=()=>setMode('back');$('mFwd').onclick=()=>setMode('fwd');
+$('log').onclick=()=>{logY=!logY;$('log').setAttribute('aria-pressed',logY);draw()};
+$('reset').onclick=()=>{data=base;lamTouched=false;logY=false;$('log').setAttribute('aria-pressed',false);$('file').value='';$('msg').textContent='';for(const [id,v] of Object.entries({h:12,d:0,v:100,j:100,n:10000}))$(id).value=v;setMode('back')};
+$('file').onchange=ev=>{
+  const f=ev.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{
+    const rows=[];
+    for(const line of rd.result.split(/\r?\n/)){
+      const mt=line.match(/^\s*"?(\d{4})-(\d{1,2})(?:-\d{1,2})?"?\s*[,;\t]\s*"?([\d,]*\.?\d+)"?\s*$/);
+      if(mt&&+mt[2]>=1&&+mt[2]<=12){const v=+mt[3].replace(/,/g,'');if(v>0)rows.push([mt[1]+'-'+mt[2].padStart(2,'0'),v])}
+    }
+    rows.sort((a,b)=>a[0].localeCompare(b[0]));
+    const gap=rows.some((x,i)=>i&&x[0]!==addM(rows[i-1][0],1));
+    if(rows.length<24){$('msg').textContent='Could not use that file: found '+rows.length+' valid rows, need at least 24 like 2021-06,2643.67.';return}
+    if(gap){$('msg').textContent='Could not use that file: some months are missing or repeated.';return}
+    data={dates:rows.map(x=>x[0]),px:rows.map(x=>x[1])};lamTouched=false;$('msg').textContent='Loaded '+rows.length+' months from '+f.name+'.';
+    if(+$('h').value>Math.min(24,rows.length-18))$('h').value=Math.min(12,rows.length-18);
+    setMode(mode);
+  };
+  rd.readAsText(f);
+};
+let rw=0;window.addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;draw()}});
+run();
+
+})();
+
+/* ---- rolling volatility mini chart ---- */
+(function(){
+  const r=[];for(let i=1;i<n;i++)r.push(Math.log(vals[i]/vals[i-1]));
+  const out=[];
+  for(let e=11;e<r.length;e++){const w=r.slice(e-11,e+1),m=w.reduce((a,b)=>a+b)/12,v=w.reduce((a,b)=>a+(b-m)*(b-m),0)/11;out.push([e+1,Math.sqrt(v*12)])}
+  const mx=Math.max(...out.map(d=>d[1])),mn=Math.min(...out.map(d=>d[1])),top=Math.ceil(mx*10)/10;
+  const W=520,H=190,L=38,R=8,T=10,B=24,x=i=>L+(W-L-R)*(i-out[0][0])/(out[out.length-1][0]-out[0][0]),y=v=>T+(H-T-B)*(1-v/top);
+  let o='';
+  for(let v=0;v<=top+1e-9;v+=0.1){o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="10">${Math.round(v*100)}%</text>`}
+  [out[0],out[Math.floor(out.length/2)],out[out.length-1]].forEach((d,k)=>{o+=`<text x="${x(d[0])}" y="${H-6}" text-anchor="${k===0?'start':k===2?'end':'middle'}" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="10">${dateOf(d[0])}</text>`});
+  const d='M'+out.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' L');
+  o+=`<path d="${d} L${x(out[out.length-1][0])},${y(0)} L${x(out[0][0])},${y(0)} Z" fill="var(--blue)" opacity=".14"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  document.getElementById('vol').innerHTML=o;
+  document.getElementById('volcap').textContent='12-month rolling volatility, annualised: '+Math.round(mn*100)+'% to '+Math.round(mx*100)+'%. Volatility was not constant.';
+})();
+
+/* ---- theme, copy, nav highlight ---- */
+document.getElementById('theme').addEventListener('click',()=>{
+  const r=document.documentElement,cur=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  r.dataset.theme=cur==='dark'?'light':'dark';
+});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.dataset.copy,old=b.textContent;
+  const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=old,1600)};
+  const fallback=()=>{b.textContent=t;setTimeout(()=>b.textContent=old,3000)};
+  try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
+}));
+(function(){
+  const links=[...document.querySelectorAll('#menu a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const secs=[...map.keys()].map(id=>document.getElementById(id)).filter(Boolean);
+  const set=id=>links.forEach(a=>a.setAttribute('aria-current',map.get(id)===a));
+  if(!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)set(e.target.id)})},{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(s=>io.observe(s));
+})();
+</script>
+
+</body>
+</html>
