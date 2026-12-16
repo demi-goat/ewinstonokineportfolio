@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Portfolio of Emmanuel Winston Okine, Statistics with Computer Science graduate of the University of Ghana: GSE volatility research, an interactive forecast dashboard, projects and experience.">
 <meta name="theme-color" content="#F5F3FB">
+<script>
+/* On refresh, start at the top instead of restoring the scroll position or #section */
+(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+if(n&&n.type==='reload'){history.scrollRestoration='manual';history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('load',function(){scrollTo(0,0)})}})();
+</script>
 <link rel="canonical" href="https://ewinstonokineportfolio.onrender.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C77A00'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial' font-weight='800' font-size='14' fill='%231A1203'%3EEW%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Emmanuel Winston Okine","jobTitle":"Data Analyst and Graphic Designer","url":"https://ewinstonokineportfolio.onrender.com/","image":"https://ewinstonokineportfolio.onrender.com/og-image.png","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Ghana"},"knowsAbout":["Data analysis","Time series forecasting","Dashboards","Graphic design","Web design"],"sameAs":["https://www.linkedin.com/in/emmanuel-winston-okine-3b19832a8/","https://github.com/demi-goat"]}</script>
@@ -333,10 +338,11 @@ body::before{height:calc(env(safe-area-inset-top,0px) + 10px)}
 #prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:45;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--pink),var(--blue))}
 .tt,.tt *{transition:background-color .45s,color .45s,border-color .45s,fill .45s,stroke .45s!important}
 #story .st-sub{color:var(--muted);margin:0 0 1.4rem;max-width:56ch}
-.ba{--p:50%;position:relative;aspect-ratio:16/9;max-height:520px;width:100%;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface);touch-action:pan-y;user-select:none}
+.ba{--p:50%;position:relative;aspect-ratio:16/9;container-type:inline-size;width:100%;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface);touch-action:pan-y;user-select:none}
 .ba>*{position:absolute;inset:0}
 .ba-raw{clip-path:inset(0 calc(100% - var(--p)) 0 0);background:var(--surface2);padding:1.2rem 1.4rem;overflow:hidden}
-.ba-raw pre{margin:2.4rem 0 0;font:400 .78rem/1.4 var(--f-mono);color:var(--muted);column-width:10rem;column-gap:1.2rem;white-space:pre}
+.ba-raw pre{margin:2.8rem 0 0;font:400 clamp(.6rem,1.55cqw,1.05rem)/1.55 var(--f-mono);color:var(--muted);columns:3;column-gap:1.6rem;white-space:pre}
+@media(max-width:600px){.ba-raw pre{columns:2}}
 .ba-chart svg{width:100%;height:100%;display:block}
 .ba-chart text{font-family:var(--f-body)}
 .ba>.ba-tag{inset:1rem auto auto auto;z-index:2;white-space:nowrap;font:600 .8rem var(--f-body);padding:.3rem .8rem;border-radius:999px;background:var(--ink);color:var(--bg)}
