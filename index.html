@@ -328,6 +328,7 @@ nav.top .in{height:52px}
 .contact h2{font-size:clamp(2.6rem,8vw,5.6rem);letter-spacing:-.045em}
 .contact p{font-size:1.15rem;max-width:36rem}
 
+body::before{height:calc(env(safe-area-inset-top,0px) + 10px)}
 /* ---- v3: data-to-design slider, scroll progress, theme fade ---- */
 #prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:45;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--pink),var(--blue))}
 .tt,.tt *{transition:background-color .45s,color .45s,border-color .45s,fill .45s,stroke .45s!important}
@@ -338,7 +339,7 @@ nav.top .in{height:52px}
 .ba-raw pre{margin:2.4rem 0 0;font:400 .78rem/1.4 var(--f-mono);color:var(--muted);column-width:10rem;column-gap:1.2rem;white-space:pre}
 .ba-chart svg{width:100%;height:100%;display:block}
 .ba-chart text{font-family:var(--f-body)}
-.ba-tag{position:absolute;top:1rem;z-index:2;font:600 .8rem var(--f-body);padding:.3rem .8rem;border-radius:999px;background:var(--ink);color:var(--bg)}
+.ba>.ba-tag{inset:1rem auto auto auto;z-index:2;white-space:nowrap;font:600 .8rem var(--f-body);padding:.3rem .8rem;border-radius:999px;background:var(--ink);color:var(--bg)}
 .ba-h{inset:0 auto 0 var(--p);width:3px;background:var(--ink);transform:translateX(-50%);pointer-events:none;z-index:3}
 .ba-h::after{content:"\2194";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--pink));color:var(--on-accent);display:grid;place-items:center;font:700 1.2rem var(--f-body);box-shadow:0 8px 20px -6px rgba(0,0,0,.4)}
 .ba input{inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4}
