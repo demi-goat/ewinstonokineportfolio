@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Portfolio of Emmanuel Winston Okine, Statistics with Computer Science graduate of the University of Ghana: GSE volatility research, an interactive forecast dashboard, projects and experience.">
+<meta name="description" content="Portfolio of Emmanuel Winston Okine, data analyst and graphic designer: GSE volatility research, an interactive forecast dashboard, projects and experience.">
 <meta name="theme-color" content="#F5F3FB">
 <script>
 /* On refresh, start at the top instead of restoring the scroll position or #section */
@@ -12,10 +12,10 @@ if(n&&n.type==='reload'){history.scrollRestoration='manual';history.replaceState
 </script>
 <link rel="canonical" href="https://ewinstonokineportfolio.onrender.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C77A00'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial' font-weight='800' font-size='14' fill='%231A1203'%3EEW%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Emmanuel Winston Okine","jobTitle":"Data Analyst and Graphic Designer","url":"https://ewinstonokineportfolio.onrender.com/","image":"https://ewinstonokineportfolio.onrender.com/og-image.png","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Ghana"},"knowsAbout":["Data analysis","Time series forecasting","Dashboards","Graphic design","Web design"],"sameAs":["https://www.linkedin.com/in/emmanuel-winston-okine-3b19832a8/","https://github.com/demi-goat"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Emmanuel Winston Okine","jobTitle":"Data Analyst and Graphic Designer","url":"https://ewinstonokineportfolio.onrender.com/","image":"https://ewinstonokineportfolio.onrender.com/og-image.png","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"knowsAbout":["Data analysis","Time series forecasting","Dashboards","Graphic design","Web design"],"sameAs":["https://www.linkedin.com/in/emmanuel-winston-okine-3b19832a8/","https://github.com/demi-goat"]}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Emmanuel Winston Okine: data analyst and graphic designer">
-<meta property="og:description" content="Portfolio of Emmanuel Winston Okine, Statistics with Computer Science graduate of the University of Ghana: GSE volatility research, an interactive forecast dashboard, live portfolio sites and experience.">
+<meta property="og:description" content="Portfolio of Emmanuel Winston Okine, data analyst and graphic designer: GSE volatility research, an interactive forecast dashboard, live portfolio sites and experience.">
 <meta property="og:url" content="https://ewinstonokineportfolio.onrender.com/">
 <meta property="og:site_name" content="Emmanuel Winston Okine">
 <meta property="og:image" content="https://ewinstonokineportfolio.onrender.com/og-image.png">
@@ -334,6 +334,17 @@ nav.top .in{height:52px}
 .contact p{font-size:1.15rem;max-width:36rem}
 
 body::before{height:calc(env(safe-area-inset-top,0px) + 10px)}
+/* ---- phones: lighter effects, no live iframes in the cards ---- */
+.st-screen::before{content:attr(data-name);position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;font:700 clamp(1.2rem,5vw,2rem) var(--f-display);color:var(--ink)}
+.st-screen iframe:not([src]){display:none}
+@media (max-width:700px),(hover:none){
+  body::after{display:none}
+  .status,nav.top{-webkit-backdrop-filter:none;backdrop-filter:none}
+  nav.top{background:var(--surface)}
+  i.ch,.st-screen{animation:none}
+  .st-browser{transform:none!important}
+}
+
 /* ---- v3: data-to-design slider, scroll progress, theme fade ---- */
 #prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:45;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--pink),var(--blue))}
 .tt,.tt *{transition:background-color .45s,color .45s,border-color .45s,fill .45s,stroke .45s!important}
@@ -370,7 +381,7 @@ body::before{height:calc(env(safe-area-inset-top,0px) + 10px)}
     <div>
       <p class="eyebrow status rise" style="--d:0"><i></i>Open to roles · Accra, Ghana</p>
       <h1 class="rise" style="--d:1"><span>Emmanuel</span><span class="a">Winston Okine</span></h1>
-      <p class="lede rise" style="--d:2">Data analyst and graphic designer. I work with <strong>insurance claims, financial time series and dashboards</strong>, and I design the graphics and websites that make them easy to read. Statistics with Computer Science graduate of the University of Ghana, looking for a data analyst, actuarial or financial analytics role.</p>
+      <p class="lede rise" style="--d:2">Data analyst and graphic designer. I work with <strong>insurance claims, financial time series and dashboards</strong>, and I design the graphics and websites that make them easy to read. Looking for a data analyst, actuarial or financial analytics role.</p>
       <div class="links rise" style="--d:3">
         <a class="btn primary" href="#studio">See the sites I built</a>
         <a class="btn" href="#lab">Try the forecast lab</a>
@@ -380,7 +391,7 @@ body::before{height:calc(env(safe-area-inset-top,0px) + 10px)}
       </div>
     </div>
     <div class="keystats rise" style="--d:4">
-      <div class="ks"><b>25.07%</b><span>GBM forecast error on my thesis hold-out test, against 32.74% for a no-change benchmark</span></div>
+      <div class="ks"><b>25.07%</b><span>GBM forecast error on the hold-out test, against 32.74% for a no-change benchmark</span></div>
       <div class="ks"><b>60</b><span>monthly GSE Composite Index values compiled from market reports</span></div>
       <div class="ks"><b>3</b><span>roles in 2025 and 2026: insurance analytics, newsroom research, retail</span></div>
     </div>
@@ -395,7 +406,7 @@ body::before{height:calc(env(safe-area-inset-top,0px) + 10px)}
 
   <section id="story" style="padding-top:2rem">
     <div class="sh"><h2>From spreadsheet to story</h2></div>
-    <p class="st-sub">The same 60 numbers from my thesis, shown two ways. Drag the handle to turn the raw data into something you can read at a glance.</p>
+    <p class="st-sub">The same 60 numbers from my research, shown two ways. Drag the handle to turn the raw data into something you can read at a glance.</p>
     <div class="ba" id="ba">
       <div class="ba-chart" id="bac"></div>
       <div class="ba-raw"><pre id="bar" aria-hidden="true"></pre></div>
@@ -407,7 +418,7 @@ body::before{height:calc(env(safe-area-inset-top,0px) + 10px)}
 
   <section id="lab" style="padding-top:2rem">
     <div class="sh"><h2>GSE forecast lab</h2></div>
-    <p class="flsub">Three models forecast the Ghana Stock Exchange Composite Index. Hide recent months to test them against what really happened (with 12 months hidden this reproduces my thesis test), or forecast past the end of the data. Change the settings and watch the bands move.</p>
+    <p class="flsub">Three models forecast the Ghana Stock Exchange Composite Index. Hide recent months to test them against what really happened (with 12 months hidden this reproduces my hold-out test), or forecast past the end of the data. Change the settings and watch the bands move.</p>
     <div class="flgrid">
       <div class="flcard flstack">
         <div class="row" role="group" aria-label="Mode"><button id="mBack" aria-pressed="true">Test on past</button><button id="mFwd" aria-pressed="false">Forecast ahead</button></div>
@@ -437,13 +448,12 @@ body::before{height:calc(env(safe-area-inset-top,0px) + 10px)}
     <div class="sh"><h2>About</h2></div>
     <div class="about">
       <div>
-        <p>I graduated in Statistics with Computer Science from the University of Ghana (2023 to 2026). I clean and validate data, build reports and dashboards, and model financial series in R and Python.</p>
+        <p>I clean and validate data, build reports and dashboards, and model financial series in R and Python.</p>
         <p>I currently do my national service as a data analyst at Prudential Life Insurance Ghana, preparing claims, policy and premium data for management, actuarial and underwriting teams. Before that I did research and dashboard work at 3News and sales and customer service at Electroland Ghana.</p>
         <p>I also build for the web. I wrote the backend of an e-commerce application and published portfolio sites for two media professionals.</p>
       </div>
       <dl class="facts">
         <div><dt>Based in</dt><dd>Accra, Ghana</dd></div>
-        <div><dt>Degree</dt><dd>B.Sc. Statistics with Computer Science, University of Ghana</dd></div>
         <div><dt>Tools</dt><dd>R, Python, SQL, Excel, BI reporting</dd></div>
         <div><dt>Societies</dt><dd>University of Ghana Actuarial and Statistics Society</dd></div>
       </dl>
@@ -455,7 +465,7 @@ body::before{height:calc(env(safe-area-inset-top,0px) + 10px)}
 
     <article class="feature">
       <div class="txt">
-        <p class="meta">Final-year thesis, group project · 2026 · R</p>
+        <p class="meta">Group research project · 2026 · R</p>
         <h3>Modelling stock market volatility on the Ghana Stock Exchange</h3>
         <p>Earlier studies applied Geometric Brownian Motion (GBM) to individual GSE stocks. We applied it to the Composite Index as a whole, using 60 monthly values and an 80/20 train and test split. I contributed to the literature review and methodology chapters, which cover GARCH, EGARCH, Markov-switching and GBM approaches.</p>
         <ul>
@@ -565,7 +575,6 @@ body::before{height:calc(env(safe-area-inset-top,0px) + 10px)}
       <div class="sk"><h3>Tools</h3><ul class="tags"><li>Excel</li><li>PowerPoint</li><li>Git and GitHub</li><li>WebStorm</li><li>Premiere Pro</li><li>Photoshop</li></ul></div>
       <div class="sk edu">
         <h3>Education</h3>
-        <div><span>University of Ghana, B.Sc. Statistics with Computer Science</span><span>2023 to 2026</span></div>
         <div><span>St Thomas Aquinas Senior High School, WASSCE</span><span>2018 to 2021</span></div>
       </div>
     </div>
@@ -775,7 +784,7 @@ const SITES=[
  {name:'Felicia Amouzouvi',kind:'Video editor portfolio',url:'https://felicia-p.onrender.com/',repo:'https://github.com/demi-goat/felicia-p',desc:'Portfolio for video editing, videography and content creation, with light and dark themes.'}
 ];
 (function(){
-const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,HV=matchMedia('(hover:hover)').matches;
+const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,HV=matchMedia('(hover:hover)').matches,SMALL=matchMedia('(max-width:700px)').matches;
 
 /* name: split into letters, weight swells near the pointer */
 const h1=document.querySelector('h1');h1.setAttribute('aria-label','Emmanuel Winston Okine');
@@ -789,7 +798,7 @@ const cv=$('ribbons'),cx=cv.getContext('2d'),lv=DATA.map(d=>Math.log(d[1])),lo=M
 const f=x=>{const p=x*(N-1),i=Math.min(N-2,Math.floor(p)),t=p-i;return((lv[i]*(1-t)+lv[i+1]*t)-lo)/(hi-lo)};
 let W=0,H=0,mx=0,tx=0,col=[],vis=true;
 const css=()=>{const g=getComputedStyle(document.documentElement);col=[g.getPropertyValue('--accent').trim(),g.getPropertyValue('--blue').trim(),'#E0568A']};
-function size(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);if(!tx){tx=mx=W*.7}if(RM)draw(0)}
+function size(){const d=Math.min(devicePixelRatio||1,SMALL?1.5:2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);if(!tx){tx=mx=W*.7}if(RM)draw(0)}
 function draw(t){
   cx.clearRect(0,0,W,H);const n=Math.ceil(W/8);
   for(let k=0;k<5;k++){
@@ -810,7 +819,7 @@ if(!RM){addEventListener('pointermove',e=>{tx=e.clientX-cv.getBoundingClientRect
 
 /* live site previews */
 const grid=$('stgrid'),pv=$('pv'),pf=$('pvf');
-grid.innerHTML=SITES.map((s,i)=>`<article class="st-site"><div class="st-browser" role="button" tabindex="0" data-i="${i}" aria-label="Open full-size preview of ${s.name}"><span class="st-bar"><i></i><i></i><i></i><span class="st-url">${new URL(s.url).host}</span></span><span class="st-screen"><iframe src="${s.url}" title="Preview of ${s.name}" loading="lazy" tabindex="-1"></iframe></span><span class="st-open">Open preview</span></div><div class="st-info"><p class="meta">${s.kind} · HTML, CSS, JavaScript</p><h3>${s.name}</h3><p>${s.desc}</p><div class="cardlinks"><a class="btn primary" href="${s.url}" target="_blank" rel="noopener">Live site</a><a class="btn" href="${s.repo}" target="_blank" rel="noopener">Source code</a></div></div></article>`).join('');
+grid.innerHTML=SITES.map((s,i)=>`<article class="st-site"><div class="st-browser" role="button" tabindex="0" data-i="${i}" aria-label="Open full-size preview of ${s.name}"><span class="st-bar"><i></i><i></i><i></i><span class="st-url">${new URL(s.url).host}</span></span><span class="st-screen" data-name="${s.name}"><iframe ${SMALL?'':'src="'+s.url+'"'} title="Preview of ${s.name}" loading="lazy" tabindex="-1"></iframe></span><span class="st-open">Open preview</span></div><div class="st-info"><p class="meta">${s.kind} · HTML, CSS, JavaScript</p><h3>${s.name}</h3><p>${s.desc}</p><div class="cardlinks"><a class="btn primary" href="${s.url}" target="_blank" rel="noopener">Live site</a><a class="btn" href="${s.repo}" target="_blank" rel="noopener">Source code</a></div></div></article>`).join('');
 const ro=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--s',e.contentRect.width/1280)));
 grid.querySelectorAll('.st-screen').forEach(el=>ro.observe(el));
 function mode(m){pv.dataset.mode=m;pv.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.m===m))}
